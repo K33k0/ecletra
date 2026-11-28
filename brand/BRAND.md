@@ -1,7 +1,7 @@
 # For The Wynne — Brand Guidelines
 
 > **Version 2.0 · November 2026** · Replaces the Eceltra brand (v1.2).
-> This file is self-contained. Copy this `brand/` folder (from the website repo, `K33k0/ecletra`) into any project (or paste this file into an AI assistant) to give it full brand context.
+> This file is self-contained. Copy this `brand/` folder (from the website repo, `K33k0/forthewynne`) into any project (or paste this file into an AI assistant) to give it full brand context.
 
 ---
 
