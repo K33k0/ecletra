@@ -27,3 +27,9 @@ The FTW logo, icons and social card are generated from the brand kit (`brand/` i
 Copyright © 2026 For The Wynne. All rights reserved. No open-source licence is granted.
 
 The Inter font (`dist/assets/fonts/inter-latin.woff2`) is self-hosted and licensed under the SIL Open Font License 1.1 (https://github.com/rsms/inter). `dist/404.html`, `robots.txt` and `sitemap.xml` are served by GitHub Pages; update `lastmod` in the sitemap when content changes.
+
+## Product pages and releases
+
+- `scripts/build_products.py` generates `/runzone/` and `/zelo/` from the `PRODUCTS` data in that file. Add an entry there to give a new app its own page.
+- `scripts/sync_releases.py` fills in each app's latest version, APK download link and changelog from GitHub (RunZone: `CHANGELOG.md`; Zelo: `RELEASE-x.md` files). The Pages workflow runs it on every deploy and daily at 06:17 UTC, so new app releases appear without a site commit.
+- Zelo screenshots in `dist/assets/screens/` are real screens from the app's browser preview with example data.

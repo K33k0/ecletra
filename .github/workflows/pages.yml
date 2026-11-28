@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'  # daily: pick up new app releases for download links and changelogs
 permissions:
   contents: read
   pages: write
@@ -19,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync app versions, downloads and changelogs from GitHub releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_releases.py && python check.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
