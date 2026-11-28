@@ -1,6 +1,6 @@
-# Ecletra portfolio
+# For The Wynne portfolio
 
-Static Ecletra portfolio, hosted with GitHub Pages at https://forthewynne.uk.
+Static For The Wynne portfolio (formerly Ecletra), hosted with GitHub Pages at https://forthewynne.uk.
 
 Edit `dist/index.html` and `dist/style.css`. Push to `main` to deploy through GitHub Actions. No build or dependencies are required.
 
@@ -22,8 +22,8 @@ GitHub reference: https://docs.github.com/en/pages/configuring-a-custom-domain-f
 
 ## Content and assets
 
-The ribbon is extracted from the supplied brand guide. The phone illustration is explicitly labelled as an illustrative product preview. Upcoming products are not presented as released.
+The FTW logo, icons and social card are generated from the brand kit (`brand/` in the parent folder: BRAND.md, make_logo.py). The phone illustration is explicitly labelled as an illustrative product preview. Upcoming products are not presented as released.
 
-Copyright © 2026 Ecletra. All rights reserved. No open-source licence is granted.
+Copyright © 2026 For The Wynne. All rights reserved. No open-source licence is granted.
 
 The Inter font (`dist/assets/fonts/inter-latin.woff2`) is self-hosted and licensed under the SIL Open Font License 1.1 (https://github.com/rsms/inter). `dist/404.html`, `robots.txt` and `sitemap.xml` are served by GitHub Pages; update `lastmod` in the sitemap when content changes.
