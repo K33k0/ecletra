@@ -31,6 +31,6 @@ body{background:#0b0d1c}
 .zelo-art{background:#1c1d3d}.art-caption,.mock-label{color:#9d95cf}
 .project-number,.status{color:#8d8aa6}
 }
-.wordmark{display:inline-flex;align-items:center;line-height:0}.wordmark img{height:27px;width:auto;display:block}
+.wordmark{display:inline-flex;align-items:center;line-height:0}.wordmark img{height:40px;width:auto;display:block}@media(max-width:600px){.wordmark img{height:32px}}
 .brand-art img{mix-blend-mode:normal}
 .ftw-cursor{color:#ff2d87;animation:ftw-blink 1.06s steps(1,end) infinite}@keyframes ftw-blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.ftw-cursor{animation:none}}
