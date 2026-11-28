@@ -160,7 +160,9 @@ All letters are converted to vector outlines, so no font needs to be installed. 
 - British English spelling.
 - The name carries the joke, so keep "win" puns and gamer jargon out of serious portfolio write-ups. The occasional light gaming nod is fine.
 
-**Positioning line:** *Open question. Choose one before launch.*
+**Positioning line:** *I make things. Mostly to make other things easier.*
+
+**Supporting line:** Apps, tools and automation, built out of curiosity, necessity and a healthy dislike of repetitive tasks.
 
 ---
 
