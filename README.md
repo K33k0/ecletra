@@ -32,4 +32,4 @@ The Inter font (`dist/assets/fonts/inter-latin.woff2`) is self-hosted and licens
 
 - `scripts/build_products.py` generates `/runzone/` and `/zelo/` from the `PRODUCTS` data in that file. Add an entry there to give a new app its own page.
 - `scripts/sync_releases.py` fills in each app's latest version, APK download link and changelog from GitHub (RunZone: `CHANGELOG.md`; Zelo: `RELEASE-x.md` files). The Pages workflow runs it on every deploy and daily at 06:17 UTC, so new app releases appear without a site commit.
-- Zelo screenshots in `dist/assets/screens/` are real screens from the app's browser preview with example data.
+- Screenshots in `dist/assets/screens/` are real app screens with example data (Zelo from `docs/screenshots/`, RunZone from `screenshots/` in each app repo). RunZone screens are 390×867; set `shot_h` in `PRODUCTS` when a product's screens differ from the 390×737 default.

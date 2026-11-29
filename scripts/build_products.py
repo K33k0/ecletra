@@ -52,8 +52,17 @@ PRODUCTS = [
             ("Notifications", "Run controls on your lock screen, and new-version alerts."),
         ],
         "updates": "RunZone checks for new versions itself. When one is ready you'll get a notification, or go to <strong>Settings → App updates → Check for updates</strong>. Installing an update keeps your runs.",
-        "screens": [],
-        "illustration": ("/assets/runzone-banner.svg", "RunZone product illustration with sample heart-rate data", 1280, 420),
+        "screens": [
+            ("/assets/screens/runzone-run-details", "Run details: 6.51 km in 35 minutes, with a plain-English summary of how the run went"),
+            ("/assets/screens/runzone-analytics", "Analytics: fitness, fatigue and form over 12 weeks, with today's training verdict"),
+            ("/assets/screens/runzone-heart-rate", "Heart rate: your route map and effort beat by beat, with what it means"),
+            ("/assets/screens/runzone-run", "Run: live heart rate, target zone and GPS before you start"),
+            ("/assets/screens/runzone-share", "Share your run: an image card in post, story or square shapes"),
+            ("/assets/screens/runzone-settings", "Settings: heart-rate zones, morning HRV check and zone beeps"),
+        ],
+        "screens_note": "Real screens from RunZone with example runs.",
+        "shot_h": 867,
+        "illustration": None,
         "faqs": [
             ("Do I need a heart-rate monitor?", "No. GPS tracking, pace and distance work on their own. You need a Bluetooth heart-rate monitor for zone alerts and the heart-rate analysis."),
             ("Will it work with my watch?", "Only if your watch can broadcast heart rate as a standard Bluetooth sensor. Many Garmin, Polar and Coros watches have a “broadcast heart rate” mode. A chest strap is the most reliable option."),
@@ -147,7 +156,7 @@ def page(p):
                f'<h1>{n}<span class="pink">.</span></h1><p class="product-tagline">{html.escape(p["tagline"])}</p>'
                f'<p class="product-lead">{html.escape(p["lead"])}</p><span class="pill">{html.escape(p["status"])}</span>{download_block(p)}</div>')
     if p["screens"]:
-        imgs = "".join(f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="(max-width:600px) 42vw, 240px" alt="{html.escape(alt)}" width="390" height="737" loading="{"eager" if i == 0 else "lazy"}">'
+        imgs = "".join(f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="(max-width:600px) 42vw, 240px" alt="{html.escape(alt)}" width="390" height="{p.get('shot_h', 737)}" loading="{"eager" if i == 0 else "lazy"}">'
                        for i, (src, alt) in enumerate(p["screens"][:2]))
         out.append(f'<div class="shots">{imgs}<p class="shots-note">{html.escape(p.get("screens_note", "Real screens."))}</p></div></section>')
     else:
@@ -158,7 +167,7 @@ def page(p):
     # Gallery of every screen when there are more than the hero shows
     gallery = ""
     if len(p["screens"]) > 2:
-        figs = "".join(f'<figure><img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="220px" alt="{html.escape(alt)}" width="390" height="737" loading="lazy"><figcaption>{html.escape(alt.split(":")[0])}</figcaption></figure>'
+        figs = "".join(f'<figure><img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="220px" alt="{html.escape(alt)}" width="390" height="{p.get('shot_h', 737)}" loading="lazy"><figcaption>{html.escape(alt.split(":")[0])}</figcaption></figure>'
                        for src, alt in p["screens"])
         gallery = f'<section class="gallery" aria-labelledby="gallery-title"><p class="eyebrow">TAKE A LOOK</p><h2 id="gallery-title">Screens</h2><div class="gallery-strip" tabindex="0" aria-label="Screenshots, scroll sideways">{figs}</div></section>'
     # Features
