@@ -78,19 +78,28 @@ PRODUCTS = [
             ("Reminders only when needed", "A nudge at the time you choose, but only if there's still work to do. Rest days and finished goals stay quiet."),
             ("One-tap logging", "A home-screen widget shows what's left and logs progress without opening the app."),
             ("See where you're heading", "Charts compare your actual effort with the plan and estimate your finish date, with streaks and a consistency calendar."),
+            ("Share your progress", "Turn a challenge into a story-sized image for Instagram, Snapchat or a group chat. It shows your progress, never your notes."),
+            ("Updates itself", "Zelo checks for new versions and installs them when you say so, after verifying each download."),
         ],
-        "requirements": ["Android 8.0 or newer", "No internet connection or account needed"],
+        "requirements": ["Android 8.0 or newer", "No account needed", "Internet only for optional update checks"],
         "permissions": [
             ("Notifications (optional)", "Only asked for when you switch on reminders."),
+            ("Internet", "Used only to check for and download Zelo updates. Your challenges never leave your phone."),
+            ("Install updates", "Lets Android offer to install an update you chose."),
         ],
-        "updates": "Download the newest APK from this page and install it over the top. Your challenges and progress are kept. Don't uninstall first.",
+        "updates": "From version 2.5.0, Zelo updates itself. It checks for new versions up to twice a day, or go to <strong>Settings → Check for updates</strong>. Each download is verified before Android asks you to confirm, and your progress is kept. On an older version? Install the latest from this page over the top. Don't uninstall first.",
         "screens": [
-            ("/assets/screens/zelo-today", "Zelo's Today screen showing three challenges and today's remaining effort"),
-            ("/assets/screens/zelo-detail", "A Zelo challenge with a progress chart of actual against planned effort and an estimated finish date"),
+            ("/assets/screens/zelo-today", "Today: 100 reps left on a November pushups challenge, and 3 km on a daily walking goal"),
+            ("/assets/screens/zelo-challenge-detail", "Challenge detail: 2,800 of 3,000 reps, with actual against planned effort and an estimated finish date"),
+            ("/assets/screens/zelo-insights", "Insights: a weekly review of each challenge and effort by time of day"),
+            ("/assets/screens/zelo-share-card", "Share your progress: a story-sized card showing 93% complete, a 6-day streak and 2 days left"),
+            ("/assets/screens/zelo-settings-updates", "Settings: automatic backup, in-app update checks and the home-screen widget"),
         ],
+        "screens_note": "Real screens from Zelo 2.5.0.",
         "illustration": None,
         "faqs": [
-            ("Do I need an account?", "No. There's no sign-up, and Zelo doesn't connect to the internet."),
+            ("Can I share my progress?", "Yes. Open a challenge and tap <strong>Share progress</strong> (or <strong>Share your win</strong> when it's done) to make an image for any app on your phone. Notes are never included."),
+            ("Do I need an account or internet?", "No account, ever. Zelo works fully offline; it only goes online to check for updates, which you can turn off in Settings."),
             ("What kinds of challenges work?", "Anything you can count: pages read, kilometres walked, press-ups, hours practised, savings. Link a charity or event page if your challenge has one."),
             ("What if I change phones?", "Use <strong>Settings → Export</strong>, or turn on automatic backups to a folder such as Google Drive, then restore on the new phone."),
             ("Why isn't it on Google Play?", "Not yet. Zelo is in beta and distributed directly, which is why Android asks you to allow the install."),
@@ -138,17 +147,24 @@ def page(p):
                f'<h1>{n}<span class="pink">.</span></h1><p class="product-tagline">{html.escape(p["tagline"])}</p>'
                f'<p class="product-lead">{html.escape(p["lead"])}</p><span class="pill">{html.escape(p["status"])}</span>{download_block(p)}</div>')
     if p["screens"]:
-        imgs = "".join(f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="(max-width:600px) 70vw, 260px" alt="{html.escape(alt)}" width="390" height="760" loading="{"eager" if i == 0 else "lazy"}">'
-                       for i, (src, alt) in enumerate(p["screens"]))
-        out.append(f'<div class="shots">{imgs}<p class="shots-note">Real screens, example data.</p></div></section>')
+        imgs = "".join(f'<img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="(max-width:600px) 42vw, 240px" alt="{html.escape(alt)}" width="390" height="737" loading="{"eager" if i == 0 else "lazy"}">'
+                       for i, (src, alt) in enumerate(p["screens"][:2]))
+        out.append(f'<div class="shots">{imgs}<p class="shots-note">{html.escape(p.get("screens_note", "Real screens."))}</p></div></section>')
     else:
         src, alt, w, h = p["illustration"]
         out.append(f'<div class="shots shots-illustration"><img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}"><p class="shots-note">Illustration. Screenshots coming soon.</p></div></section>')
     # Use case
     out.append(f'<section class="use-case"><p class="eyebrow">FOR EXAMPLE</p><p>{html.escape(p["use_case"])}</p></section>')
+    # Gallery of every screen when there are more than the hero shows
+    gallery = ""
+    if len(p["screens"]) > 2:
+        figs = "".join(f'<figure><img src="{src}-sm.webp" srcset="{src}-sm.webp 390w, {src}.webp 780w" sizes="220px" alt="{html.escape(alt)}" width="390" height="737" loading="lazy"><figcaption>{html.escape(alt.split(":")[0])}</figcaption></figure>'
+                       for src, alt in p["screens"])
+        gallery = f'<section class="gallery" aria-labelledby="gallery-title"><p class="eyebrow">TAKE A LOOK</p><h2 id="gallery-title">Screens</h2><div class="gallery-strip" tabindex="0" aria-label="Screenshots, scroll sideways">{figs}</div></section>'
     # Features
     feats = "".join(f'<article><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></article>' for t, d in p["features"])
     out.append(f'<section class="features"><p class="eyebrow">WHAT IT DOES</p><h2>What you get</h2><div class="feature-grid">{feats}</div></section>')
+    out.append(gallery)
     # Install
     steps = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in ANDROID_INSTALL)
     reqs = "".join(f"<li>{html.escape(r)}</li>" for r in p["requirements"])

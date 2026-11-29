@@ -3,8 +3,8 @@
 <body><a class="skip-link" href="#main">Skip to content</a><header><a class="wordmark" href="/" aria-label="For The Wynne home"><picture><source srcset="/assets/ftw-tight-dark.svg" media="(prefers-color-scheme: dark)"><img src="/assets/ftw-tight.svg" alt="FTW" width="113" height="40"></picture></a><nav aria-label="Main navigation"><a href="/#work">Software</a><a href="/privacy/">Privacy</a></nav></header>
 <main id="main" class="policy">
 <p class="eyebrow"><a href="/privacy/">PRIVACY</a> / ZELO</p><h1>Zelo privacy policy</h1>
-<p class="policy-meta">Effective 28 November 2026. Maintainer: Kieran Wynne, publishing as For The Wynne.</p>
-<p class="policy-lead">Your progress stays with you. Zelo has no account, advertising, analytics, tracking SDK or developer-run server, and it does not request internet access.</p>
+<p class="policy-meta">Effective 29 November 2026. Maintainer: Kieran Wynne, publishing as For The Wynne.</p>
+<p class="policy-lead">Your progress stays with you. Zelo has no account, advertising, analytics, tracking SDK or developer-run server. It goes online only to check for app updates, and never sends your challenges anywhere.</p>
 
 <h2>What Zelo stores</h2>
 <p>Challenge names, targets, schedules, dated progress entries, optional notes, linked-page addresses, reminder settings and plan history. On Android these are kept in the app&rsquo;s private storage. The browser preview uses that browser&rsquo;s local storage and does not sync with your phone.</p>
@@ -14,8 +14,14 @@
 <p>Backups are not encrypted by Zelo, so anyone who can open the file can read your challenges and notes. Choose where you store and share them carefully.</p>
 <p>Linked events open in your browser only when you tap them. Zelo doesn&rsquo;t import, post or register anything on those sites.</p>
 
+<h2>App updates</h2>
+<p>If you installed Zelo from GitHub, it checks Zelo&rsquo;s public GitHub releases for a newer version at most twice a day while the app is open, or when you tap <strong>Check for updates</strong> in Settings. You can turn automatic checks off. The check contains no challenge data, but GitHub receives your IP address and the app version under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>. Updates download only when you choose <strong>Update now</strong>, and are verified against the release checksum and Zelo&rsquo;s signing certificate before Android asks you to confirm. If an app store installed Zelo, these checks are off and the store handles updates.</p>
+
+<h2>Sharing your progress</h2>
+<p><strong>Share progress</strong> makes an image of one challenge&rsquo;s name and progress, plus a short caption, and hands it to the app you pick, such as Instagram, Snapchat or a messaging app. Notes and other challenges are never included. Zelo doesn&rsquo;t post anything itself. The image stays in the app&rsquo;s private cache until your next share replaces it.</p>
+
 <h2>Permissions</h2>
-<p>Notifications are optional and requested only when you turn on reminders. Notifications and home-screen widgets may show a challenge name and progress, including on your lock screen depending on your Android settings. Zelo also uses start-on-boot to restore reminders, and network state to schedule file-provider backups. It does not request contacts, location, microphone or camera access.</p>
+<p>Notifications are optional and requested only when you turn on reminders. Notifications and home-screen widgets may show a challenge name and progress, including on your lock screen depending on your Android settings. Zelo also uses start-on-boot to restore reminders, network state to schedule file-provider backups, internet access only for update checks and downloads, and the install-packages permission so Android can offer to install an update you chose. It does not request contacts, location, microphone or camera access.</p>
 
 <h2>Keeping and deleting data</h2>
 <p>You can edit or delete challenges and entries in the app. Deleting a record does not remove copies already in backups or a recovery snapshot. Uninstalling or clearing app data removes local data. Backups held by a file provider must be deleted there. Android system backup is disabled, so export before changing phones.</p>
