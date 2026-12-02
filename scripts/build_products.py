@@ -138,14 +138,14 @@ HEADER = (f'<body><a class="skip-link" href="#main">Skip to content</a><header>{
           f'<a class="nav-link" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></header>\n')
 FOOTER = (f'<footer>{LOGO}<span class="footer-links"><a href="mailto:{MAIL}">{MAIL}</a>'
           f'<a href="{LI}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a>'
-          '<a href="/privacy/">Privacy</a></span><small>© 2026 Kieran Wynne · For The Wynne</small></footer>' + BEACON + '</body></html>\n')
+          '<a href="https://ko-fi.com/ftwynne" target="_blank" rel="noopener noreferrer">Ko-fi</a><a href="/privacy/">Privacy</a></span><small>© 2026 Kieran Wynne · For The Wynne</small></footer>' + BEACON + '</body></html>\n')
 
 
 def download_block(p):
     s = p["slug"]
     return (f'<div class="download"><a class="button" data-release="{s}:apk" href="https://github.com/{p["repo"]}/releases/latest">Download for Android <span>↓</span></a>'
             f'<p class="download-meta">Version <span data-release="{s}:version">latest</span> · released <span data-release="{s}:date">recently</span> · Android 8.0+ · free</p>'
-            f'<p class="download-alt"><a href="#install">How to install</a> · <a href="https://github.com/{p["repo"]}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p></div>')
+            f'<p class="download-alt"><a href="#install">How to install</a> · <a href="https://github.com/{p["repo"]}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p><p class="download-alt">Enjoying {p["name"]}? <a href="https://ko-fi.com/ftwynne" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a></p></div>')
 
 
 def page(p):
